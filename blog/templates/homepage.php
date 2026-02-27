@@ -1,4 +1,5 @@
-<?php $title = "Le blog de l'AVBN"; ?>
+<?php
+$title = "Le blog de l'AVBN"; ?>
 
 <?php ob_start(); ?>
 <h1>Le super blog de l'AVBN !</h1>
@@ -10,7 +11,7 @@ foreach ($posts as $post) {
     <div class="news">
         <h3>
             <?= htmlspecialchars($post->title); ?>
-            <em>le <?= $post->frenchCreationDate; ?></em>
+            <em>le <?= $post->french_creation_date; ?></em>
         </h3>
         <p>
             <?= nl2br(htmlspecialchars($post->content)); ?>
@@ -22,5 +23,8 @@ foreach ($posts as $post) {
 }
 ?>
 <?php $content = ob_get_clean(); ?>
+<!-- templates/homepage.php:24 -->
+ 
+<em><a href="index.php?action=post&id=<?= urlencode($post->identifier) ?>">Commentaires</a></em>
 
 <?php require('layout.php') ?>
